@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Tiket Bus Antar Kota</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Jadwal & Katalog Bus Terbaik</h1>
+        <button onclick="window.location.href='admin.html'" class="admin-button">Login Admin</button>
+    </header>
+
+    <main id="katalog-bus">
+        <h2>Jadwal Keberangkatan Tersedia</h2>
+        
+        <div class="filter-controls">
+            <label for="filter-asal">Asal:</label>
+            <select id="filter-asal" onchange="tampilkanJadwal()">
+                <option value="">Semua Kota</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Bandung">Bandung</option>
+            </select>
+            
+            <label for="filter-tujuan">Tujuan:</label>
+            <select id="filter-tujuan" onchange="tampilkanJadwal()">
+                <option value="">Semua Kota</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+            </select>
+            
+            <label for="filter-tanggal">Tanggal:</label>
+            <input type="date" id="filter-tanggal" onchange="tampilkanJadwal()">
+        </div>
+        
+        <div id="bus-list">
+            <p>Memuat jadwal...</p>
+        </div>
+    </main>
+
+    <div id="modal-pemesanan" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="tutupModal()">&times;</span>
+            <h3>Pesan Tiket Bus</h3>
+            <div id="modal-content-detail">
+                </div>
+        </div>
+    </div>
+    
+    <div id="modal-tiket" class="modal">
+        <div class="modal-content ticket-print-area" id="ticket-content">
+            <span class="close-button" onclick="tutupModalTiket()">&times;</span>
+            <h3>🎫 E-Tiket Bus Antar Kota 🎫</h3>
+            <div id="tiket-detail"></div>
+            <button onclick="cetakTiket()" class="print-button">Cetak / Download Tiket</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

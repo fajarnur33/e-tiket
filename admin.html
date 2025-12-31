@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Kelola Jadwal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dashboard Admin</h1>
+        <button onclick="window.location.href='index.html'" class="admin-button">Kembali ke Home</button>
+    </header>
+
+    <main id="admin-panel">
+        <section id="login-area">
+            <h2>Login Admin</h2>
+            <input type="password" id="admin-password" placeholder="Masukkan Password">
+            <button onclick="adminLogin()">Login</button>
+            <p id="login-message" style="color: red;"></p>
+        </section>
+
+        <section id="dashboard-area" style="display: none;">
+            <h2>Kelola Jadwal Bus</h2>
+            <button onclick="tampilkanFormJadwal('tambah')" class="add-button">Tambah Jadwal Baru</button>
+            
+            <div id="form-jadwal" class="form-container" style="display: none;">
+                <h3><span id="form-title">Tambah</span> Jadwal</h3>
+                <input type="hidden" id="jadwal-id">
+                
+                <label for="nama">Nama Bus/PO:</label>
+                <input type="text" id="nama" placeholder="Contoh: PO. Bintang Jaya" required>
+
+                <label for="asal">Kota Asal:</label>
+                <input type="text" id="asal" placeholder="Contoh: Jakarta" required>
+
+                <label for="tujuan">Kota Tujuan:</label>
+                <input type="text" id="tujuan" placeholder="Contoh: Surabaya" required>
+
+                <label for="keberangkatan">Waktu Berangkat (HH:MM):</label>
+                <input type="time" id="keberangkatan" required>
+                
+                <label for="kelas">Detail Kelas (Format: NamaKelas:Harga:Kursi,pisahkan dengan koma):</label>
+                <input type="text" id="kelas" placeholder="Contoh: VIP:350000:40,Business:250000:50" required>
+
+                <label for="gambarUrl">URL Gambar Bus (dari Google):</label>
+                <input type="url" id="gambarUrl" placeholder="Contoh: https://linkgambar.com/bus.jpg" required>
+
+                <button onclick="simpanJadwal()">Simpan Jadwal</button>
+                <button onclick="tutupFormJadwal()">Batal</button>
+            </div>
+
+            <h3>Daftar Jadwal Saat Ini</h3>
+            <div id="jadwal-tabel-container">
+                </div>
+        </section>
+    </main>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
